@@ -11,7 +11,7 @@ env:
 
 jobs:
   build:
-    name: linux-cachyos
+    name: linux-deftos
     strategy:
       matrix:
         toolchain: [gcc, clang]
@@ -43,7 +43,7 @@ jobs:
           sed -i 's/#MAKEFLAGS="-j2"/MAKEFLAGS="-j$(nproc) -l$(nproc)"/g' /etc/makepkg.conf
 
           # Setup a packager name to indicate that kernel has built with CI
-          sed -i 's/#PACKAGER=".*"/PACKAGER="CachyOS GitHub Actions"/g' /etc/makepkg.conf
+          sed -i 's/#PACKAGER=".*"/PACKAGER="DeftOS GitHub Actions"/g' /etc/makepkg.conf
 
           # Setup ccache
           sed -i 's|!ccache|ccache|' /etc/makepkg.conf
@@ -69,5 +69,5 @@ jobs:
       id: upload
       uses: actions/upload-artifact@v4
       with:
-        name: linux-cachyos-${{ matrix.toolchain }}
+        name: linux-deftos-${{ matrix.toolchain }}
         path: linux-cachyos/*.pkg.tar.zst*
