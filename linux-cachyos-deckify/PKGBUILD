@@ -178,7 +178,6 @@ makedepends=(
   libelf
   libgcc
   openssl
-  pahole
   perl
   python
   rust
